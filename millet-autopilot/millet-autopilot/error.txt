@@ -1,0 +1,67 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Gokul\Downloads\millet-autopilot\millet-autopilot\.venv\Scripts\uvicorn.exe\__main__.py", line 5, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\Gokul\Downloads\millet-autopilot\millet-autopilot\.venv\Lib\site-packages\click\core.py", line 1653, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gokul\Downloads\millet-autopilot\millet-autopilot\.venv\Lib\site-packages\click\core.py", line 1560, in main
+    rv = self.invoke(ctx)
+  File "C:\Users\Gokul\Downloads\millet-autopilot\millet-autopilot\.venv\Lib\site-packages\click\core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gokul\Downloads\millet-autopilot\millet-autopilot\.venv\Lib\site-packages\click\core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+  File "C:\Users\Gokul\Downloads\millet-autopilot\millet-autopilot\.venv\Lib\site-packages\uvicorn\main.py", line 476, in main
+    run(
+    ~~~^
+        app,
+        ^^^^
+    ...<51 lines>...
+        reset_contextvars=reset_contextvars,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Gokul\Downloads\millet-autopilot\millet-autopilot\.venv\Lib\site-packages\uvicorn\main.py", line 654, in run
+    config.load_app()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\Gokul\Downloads\millet-autopilot\millet-autopilot\.venv\Lib\site-packages\uvicorn\config.py", line 437, in load_app
+    return import_from_string(self.app)
+  File "C:\Users\Gokul\Downloads\millet-autopilot\millet-autopilot\.venv\Lib\site-packages\uvicorn\importer.py", line 19, in import_from_string
+    module = importlib.import_module(module_str)
+  File "C:\Users\Gokul\anaconda3\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1342, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 938, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "C:\Users\Gokul\Downloads\millet-autopilot\millet-autopilot\app\main.py", line 19, in <module>
+    from . import config, scheduler
+  File "C:\Users\Gokul\Downloads\millet-autopilot\millet-autopilot\app\scheduler.py", line 20, in <module>
+    from .alerts import raise_alert
+  File "C:\Users\Gokul\Downloads\millet-autopilot\millet-autopilot\app\alerts.py", line 7, in <module>
+    from .db import SessionLocal, utcnow
+  File "C:\Users\Gokul\Downloads\millet-autopilot\millet-autopilot\app\db.py", line 19, in <module>
+    engine = create_engine(
+        config.DATABASE_URL,
+        connect_args={"check_same_thread": False, "timeout": 30} if _is_sqlite else {},
+        pool_pre_ping=True,
+    )
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
+    return target(fn, url, **kwargs)
+  File "C:\Users\Gokul\Downloads\millet-autopilot\millet-autopilot\.venv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+  File "C:\Users\Gokul\Downloads\millet-autopilot\millet-autopilot\.venv\Lib\site-packages\sqlalchemy\engine\create.py", line 549, in create_engine
+    u = _url.make_url(url)
+  File "C:\Users\Gokul\Downloads\millet-autopilot\millet-autopilot\.venv\Lib\site-packages\sqlalchemy\engine\url.py", line 903, in make_url
+    return _parse_url(name_or_url, keep_blank_values=keep_blank_values)
+  File "C:\Users\Gokul\Downloads\millet-autopilot\millet-autopilot\.venv\Lib\site-packages\sqlalchemy\engine\url.py", line 969, in _parse_url
+    raise exc.ArgumentError(
+        "Could not parse SQLAlchemy URL from given URL string"
+    )
+sqlalchemy.exc.ArgumentError: Could not parse SQLAlchemy URL from given URL string

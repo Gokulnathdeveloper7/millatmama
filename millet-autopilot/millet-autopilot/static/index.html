@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Millet Mama · Marketing autopilot</title>
+<style>
+  :root{--bg:#faf6ef;--card:#fff;--ink:#2b2118;--mute:#7a6c5d;--line:#e8dfd2;--brand:#b4531f;--brand-d:#8f3f14;
+    --amber:#d99a1c;--blue:#2f6fb5;--green:#2e8b57;--red:#c0392b;--orange:#e07b1a;--gray:#9a9186;--purple:#7a52b3}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  header{display:flex;align-items:center;gap:16px;padding:14px 22px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  header h1{font-size:18px;margin:0;font-weight:700}
+  header h1 span{color:var(--brand)}
+  nav{display:flex;gap:4px;margin-left:12px}
+  nav button{border:0;background:none;padding:8px 14px;border-radius:8px;font:inherit;color:var(--mute);cursor:pointer}
+  nav button.on{background:#f3e7d8;color:var(--ink);font-weight:600}
+  .badge{background:var(--red);color:#fff;border-radius:10px;padding:0 7px;font-size:12px;margin-left:6px}
+  main{max-width:1180px;margin:0 auto;padding:20px}
+  .banner{border-radius:10px;padding:10px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:center;font-size:14px}
+  .banner.error{background:#fdecea;border:1px solid #f1b9b2}.banner.warn{background:#fff6e0;border:1px solid #f0d58a}
+  .banner button{margin-left:auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:800px){.grid2{grid-template-columns:1fr}}
+  h2{font-size:16px;margin:0 0 10px}
+  button.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+  button.btn:hover{background:#f7f0e6}
+  button.primary{background:var(--brand);border-color:var(--brand);color:#fff}button.primary:hover{background:var(--brand-d)}
+  button.danger{color:var(--red)}
+  input,select,textarea{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);max-width:100%}
+  textarea{width:100%;min-height:150px;resize:vertical}
+  label{font-size:13px;color:var(--mute);display:block;margin:10px 0 4px}
+  .muted{color:var(--mute);font-size:13px}
+  .pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;color:#fff;white-space:nowrap}
+  .st-needs_approval{background:var(--amber)}.st-scheduled{background:var(--blue)}.st-publishing{background:var(--purple)}
+  .st-published{background:var(--green)}.st-failed{background:var(--red)}.st-needs_reconnect{background:var(--red)}
+  .st-needs_attention{background:var(--orange)}.st-rejected{background:var(--gray)}
+  .ch{font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+  /* calendar */
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .dow{font-size:12px;color:var(--mute);text-align:center;padding:2px}
+  .day{min-height:96px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px;overflow:hidden}
+  .day.other{background:#f6f0e6;opacity:.55}.day.today{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+  .day .n{font-size:12px;color:var(--mute);margin-bottom:2px}
+  .chip{display:block;width:100%;text-align:left;border:0;border-left:4px solid var(--gray);background:#f7f2ea;border-radius:4px;padding:2px 5px;margin:2px 0;font-size:12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chip.st-needs_approval{border-color:var(--amber)}.chip.st-scheduled{border-color:var(--blue)}.chip.st-published{border-color:var(--green)}
+  .chip.st-failed,.chip.st-needs_reconnect{border-color:var(--red)}.chip.st-needs_attention{border-color:var(--orange)}.chip.st-publishing{border-color:var(--purple)}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin:8px 0}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+  /* post card */
+  .post{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;background:#fff}
+  .post .head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+  .errs{background:#fdecea;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13px}
+  .warns{background:#fff6e0;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13px}
+  .errs ul,.warns ul{margin:4px 0 0 18px;padding:0}
+  .preview{white-space:pre-wrap;background:#faf6ef;border-radius:8px;padding:10px;font-size:14px}
+  table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;color:var(--mute);font-weight:600}
+  .modal{position:fixed;inset:0;background:rgba(43,33,24,.45);display:none;align-items:flex-start;justify-content:center;padding:30px 12px;overflow:auto;z-index:20}
+  .modal.open{display:flex}.modal>.card{width:min(720px,100%)}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;z-index:30;display:none;max-width:90vw}
+</style>
+</head>
+<body>
+<header>
+  <h1>Millet <span>Mama</span> · autopilot</h1>
+  <nav id="nav"></nav>
+  <span class="muted" style="margin-left:auto" id="clock"></span>
+</header>
+<main>
+  <div id="banners"></div>
+  <div id="view"></div>
+</main>
+<div class="modal" id="modal"><div class="card" id="modalBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const TABS = [["month","This month"],["create","Create"],["review","Review"],["results","Results"],["channels","Channels"]];
+const STATUS_LABEL = {needs_approval:"needs approval",scheduled:"scheduled",publishing:"publishing…",published:"published",failed:"failed",
+  needs_reconnect:"needs reconnect",needs_attention:"needs attention",rejected:"rejected"};
+const CH = {telegram:"Telegram",linkedin:"LinkedIn",email:"Email"};
+let PW = sessionStorage.getItem("pw") || "";
+let tab = "month", cal = new Date(); cal.setDate(1);
+let SUMMARY = null;
+
+// ------------------------------------------------------------------ helpers
+function h(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs||{})){
+    if (k==="class") e.className=v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v!==false && v!==null && v!==undefined) e.setAttribute(k, v===true?"":v);
+  }
+  for (const k of kids.flat()) if (k!==null && k!==undefined && k!==false) e.append(k.nodeType?k:document.createTextNode(String(k)));
+  return e;
+}
+async function api(path, method="GET", body){
+  const r = await fetch("/api"+path, {method, headers:{"Content-Type":"application/json","X-App-Password":PW}, body: body?JSON.stringify(body):undefined});
+  if (r.status===401){ PW = prompt("Password") || ""; sessionStorage.setItem("pw", PW); if(PW) return api(path, method, body); throw new Error("Password needed"); }
+  const j = await r.json().catch(()=>({}));
+  if (!r.ok){ const d=j.detail; throw Object.assign(new Error(typeof d==="string"?d:(d&&d.message)||"Request failed"), {detail:d}); }
+  return j;
+}
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.style.display="block"; clearTimeout(toast.t); toast.t=setTimeout(()=>t.style.display="none",4000); }
+const fmt = iso => iso ? new Date(iso).toLocaleString([], {weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}) : "not scheduled";
+const toLocalInput = iso => { if(!iso) return ""; const d=new Date(iso); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,16); };
+const fromLocalInput = v => v ? new Date(v).toISOString() : null;
+const pill = s => h("span",{class:"pill st-"+s}, STATUS_LABEL[s]||s);
+const inMinutes = m => toLocalInput(new Date(Date.now()+m*60000).toISOString());
+
+// ------------------------------------------------------------------ shell
+function renderNav(){
+  const nav = document.getElementById("nav"); nav.replaceChildren();
+  for (const [id,label] of TABS){
+    const b = h("button",{class:tab===id?"on":"", onclick:()=>{tab=id; show();}}, label);
+    if (id==="review" && SUMMARY && SUMMARY.needs_you) b.append(h("span",{class:"badge"}, SUMMARY.needs_you));
+    nav.append(b);
+  }
+}
+async function refreshSummary(){
+  SUMMARY = await api("/summary");
+  const box = document.getElementById("banners"); box.replaceChildren();
+  for (const a of SUMMARY.alerts){
+    box.append(h("div",{class:"banner "+(a.level==="warn"?"warn":"error")}, h("b",{}, a.level==="warn"?"Heads up":"Needs you"), h("span",{}, a.message),
+      h("button",{class:"btn",onclick:async()=>{await api("/alerts/"+a.id+"/ack","POST"); show();}}, "Dismiss")));
+  }
+  renderNav();
+}
+async function show(){
+  try{ await refreshSummary(); const v=document.getElementById("view"); v.replaceChildren(); await VIEWS[tab](v); }
+  catch(e){ toast(e.message); }
+}
+
+// ------------------------------------------------------------------ post detail / card
+function validationBox(v){
+  const box = h("div");
+  if (v.errors && v.errors.length) box.append(h("div",{class:"errs"}, h("b",{},"Breaks brand rules. Cannot be approved until fixed:"), h("ul",{}, v.errors.map(e=>h("li",{},e)))));
+  if (v.warnings && v.warnings.length) box.append(h("div",{class:"warns"}, h("b",{},"Check these:"), h("ul",{}, v.warnings.map(e=>h("li",{},e)))));
+  return box;
+}
+function postCard(p, {onChange, compact}={}){
+  const edit = ["needs_approval","scheduled","failed","needs_attention","needs_reconnect","rejected"].includes(p.status);
+  const when = h("input",{type:"datetime-local", value:toLocalInput(p.scheduled_at)});
+  const subj = p.channel==="email" ? h("input",{value:p.subject, placeholder:"Subject (under 50 characters)", style:"width:100%;margin-bottom:6px", disabled:!edit}) : null;
+  const body = h("textarea",{disabled:!edit}, p.body);
+  const vbox = h("div"); vbox.append(validationBox(p.validation||{}));
+  const act = async (fn)=>{ try{ await fn(); onChange&&onChange(); }catch(e){ toast(e.detail&&e.detail.errors? e.detail.errors.join(" · ") : e.message); } };
+  const save = async ()=>{ const r = await api("/posts/"+p.id,"PATCH",{subject:subj?subj.value:null, body:body.value, scheduled_at:fromLocalInput(when.value)}); toast("Saved. "+(r.validation.ok?"Passes brand rules.":"Still breaks brand rules.")); };
+  const btns = h("div",{class:"row", style:"margin-top:10px"});
+  if (["needs_approval","rejected"].includes(p.status)){
+    btns.append(h("button",{class:"btn primary",onclick:()=>act(async()=>{ await save(); const r=await api("/posts/"+p.id+"/approve","POST",{scheduled_at:fromLocalInput(when.value)}); toast("Approved for "+fmt(r.post.scheduled_at)+(r.warnings.length?" · "+r.warnings.join(" "):"")); })}, "Approve & schedule"));
+    btns.append(h("button",{class:"btn",onclick:()=>act(save)}, "Save edits"));
+    btns.append(h("button",{class:"btn danger",onclick:()=>act(async()=>{await api("/posts/"+p.id+"/reject","POST"); toast("Rejected");})}, "Reject"));
+  } else if (p.status==="scheduled"){
+    btns.append(h("button",{class:"btn",onclick:()=>act(save)}, "Save changes"));
+    btns.append(h("button",{class:"btn danger",onclick:()=>act(async()=>{await api("/posts/"+p.id+"/reject","POST"); toast("Cancelled");})}, "Cancel post"));
+  } else if (["failed","needs_attention","needs_reconnect"].includes(p.status)){
+    btns.append(h("button",{class:"btn primary",onclick:()=>act(async()=>{ if(p.status==="needs_attention" && !confirm("Check the channel first. If the post is already there, choose 'Mark as published' instead, or it will be posted twice. Retry anyway?")) return; await save(); await api("/posts/"+p.id+"/retry","POST"); toast("Queued to publish now");})}, "Retry now"));
+    if (p.status!=="needs_reconnect") btns.append(h("button",{class:"btn",onclick:()=>act(async()=>{await api("/posts/"+p.id+"/mark-published","POST"); toast("Marked published");})}, "Already posted: mark published"));
+    if (p.status==="needs_reconnect") btns.append(h("button",{class:"btn",onclick:()=>{tab="channels"; closeModal(); show();}}, "Go to Channels"));
+  }
+  const kids = [
+    h("div",{class:"head"}, h("span",{class:"ch"}, CH[p.channel]), pill(p.status), h("span",{class:"muted"}, p.pillar+" · "+(p.topic||"")),
+      p.approval_mode==="auto"&&p.status!=="needs_approval" ? h("span",{class:"muted"},"· auto-approved (low risk)") : null),
+    p.last_error ? h("div",{class:"errs"}, p.last_error) : null,
+    subj, body, vbox,
+    h("div",{class:"row",style:"margin-top:8px"}, h("span",{class:"muted"},"Publish at"), when,
+      p.url?h("a",{href:p.url,target:"_blank",rel:"noopener"},"View post"):null,
+      p.clicks!=null?h("span",{class:"muted"},p.clicks+" clicks"):null),
+    p.generated_by?h("div",{class:"muted",style:"margin-top:6px"},"Written by: "+p.generated_by):null,
+    btns];
+  return h("div",{class:"post"}, kids);
+}
+function closeModal(){ document.getElementById("modal").classList.remove("open"); }
+document.getElementById("modal").addEventListener("click", e=>{ if(e.target.id==="modal") closeModal(); });
+async function openPost(id){
+  const p = await api("/posts/"+id);
+  const body = document.getElementById("modalBody"); body.replaceChildren();
+  body.append(h("div",{class:"row"}, h("h2",{style:"margin:0"},"Post #"+p.id), h("button",{class:"btn",style:"margin-left:auto",onclick:closeModal},"Close")));
+  body.append(postCard(p,{onChange:()=>{closeModal(); show();}}));
+  if (p.preview) body.append(h("label",{},"Exactly what will be posted (with tracking link)"), h("div",{class:"preview"}, p.preview));
+  body.append(h("label",{},"History"), h("table",{}, p.events.map(e=>h("tr",{}, h("td",{class:"muted"},fmt(e.ts)), h("td",{},e.kind), h("td",{class:"muted"},e.detail)))));
+  document.getElementById("modal").classList.add("open");
+}
+
+// ------------------------------------------------------------------ views
+const VIEWS = {
+async month(v){
+  const y=cal.getFullYear(), m=cal.getMonth();
+  const start=new Date(y,m,1), end=new Date(y,m+1,1);
+  const gridStart=new Date(start); gridStart.setDate(1-((start.getDay()+6)%7));
+  const gridEnd=new Date(gridStart); gridEnd.setDate(gridEnd.getDate()+42);
+  const posts = await api("/posts?start="+encodeURIComponent(gridStart.toISOString())+"&end="+encodeURIComponent(gridEnd.toISOString()));
+  v.append(h("div",{class:"row",style:"margin-bottom:12px"},
+    h("button",{class:"btn",onclick:()=>{cal.setMonth(m-1);show();}},"‹"),
+    h("h2",{style:"margin:0;min-width:160px;text-align:center"}, start.toLocaleString([], {month:"long",year:"numeric"})),
+    h("button",{class:"btn",onclick:()=>{cal.setMonth(m+1);show();}},"›"),
+    h("button",{class:"btn primary",style:"margin-left:auto",onclick:async()=>{ toast("Planning and writing posts…"); const r=await api("/plan","POST",{year:y,month:m+1,generate:true}); toast(r.created+" posts planned, "+r.auto_approved+" auto-approved"); show(); }},"Plan this month")));
+  // this week strip
+  const wk = h("div",{class:"card",style:"margin-bottom:14px"}, h("h2",{},"Going out in the next 7 days"));
+  if (!SUMMARY.this_week.length) wk.append(h("div",{class:"muted"},"Nothing scheduled. Use “Plan this month” or Create."));
+  for (const p of SUMMARY.this_week) wk.append(h("div",{class:"row",style:"padding:4px 0;border-top:1px solid var(--line)"}, h("span",{class:"muted",style:"width:150px"},fmt(p.scheduled_at)), h("span",{class:"ch",style:"width:70px"},CH[p.channel]), h("a",{href:"#",onclick:e=>{e.preventDefault();openPost(p.id);}}, p.topic||"(custom)"), pill(p.status)));
+  v.append(wk);
+  const c = h("div",{class:"cal"});
+  ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(d=>c.append(h("div",{class:"dow"},d)));
+  const todayKey=new Date().toDateString();
+  for (let i=0;i<42;i++){
+    const d=new Date(gridStart); d.setDate(d.getDate()+i);
+    const cell=h("div",{class:"day"+(d.getMonth()!==m?" other":"")+(d.toDateString()===todayKey?" today":"")}, h("div",{class:"n"},d.getDate()));
+    for (const p of posts.filter(p=>p.scheduled_at && new Date(p.scheduled_at).toDateString()===d.toDateString())){
+      const t=new Date(p.scheduled_at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+      cell.append(h("button",{class:"chip st-"+p.status,title:STATUS_LABEL[p.status]+": "+(p.topic||""),onclick:()=>openPost(p.id)}, t+" "+CH[p.channel].slice(0,2)+" · "+(p.topic||"custom")));
+    }
+    c.append(cell);
+  }
+  v.append(c);
+  v.append(h("div",{class:"legend"}, Object.keys(STATUS_LABEL).map(s=>h("span",{}, h("i",{class:"st-"+s}), STATUS_LABEL[s]))));
+},
+
+async create(v){
+  const t = await api("/topics");
+  const topicSel = h("select",{style:"width:100%"}, h("option",{value:""},"Pick one of the 30 topics…"));
+  for (const p of t.pillars){ const g=h("optgroup",{label:p.name}); t.topics.filter(x=>x.pillar===p.name).forEach(x=>g.append(h("option",{value:x.id}, x.id+" · "+x.topic+(x.used?" (used "+x.used+"×)":"")))); topicSel.append(g); }
+  const custom = h("input",{placeholder:"…or type your own topic", style:"width:100%"});
+  const pillar = h("select",{}, t.pillars.map(p=>h("option",{value:p.name},p.name)));
+  const chans = {}; const chRow = h("div",{class:"row"});
+  for (const c of Object.keys(CH)){ const cb=h("input",{type:"checkbox", ...(c!=="email"?{checked:true}:{})}); chans[c]=cb; chRow.append(h("label",{style:"margin:0;display:flex;gap:6px;align-items:center;color:var(--ink)"}, cb, CH[c])); }
+  const when = h("input",{type:"datetime-local"});
+  const out = h("div");
+  const go = h("button",{class:"btn primary", onclick: async()=>{
+    const channels=Object.keys(chans).filter(c=>chans[c].checked);
+    if(!channels.length) return toast("Pick at least one channel");
+    if(!topicSel.value && !custom.value.trim()) return toast("Pick or type a topic");
+    go.disabled=true; go.textContent="Writing…";
+    try{
+      const posts = await api("/generate","POST",{topic_id:topicSel.value||null, custom_topic:topicSel.value?null:custom.value, pillar:pillar.value, channels, scheduled_at:fromLocalInput(when.value)});
+      out.replaceChildren(h("h2",{},"Drafts"), ...posts.map(p=>postCard(p,{onChange:()=>show()})));
+      await refreshSummary();
+    }catch(e){ toast(e.message); } finally{ go.disabled=false; go.textContent="Generate"; }
+  }}, "Generate");
+  const hint = ()=>h("div",{class:"card muted"},"Drafts appear here. Each is checked against the brand rules before it can be approved. Low-risk Telegram posts can go out on their own; everything else waits for you.");
+  out.append(hint());
+  v.append(h("div",{class:"grid2"},
+    h("div",{class:"card"}, h("h2",{},"New content"),
+      h("label",{},"Topic"), topicSel, h("label",{},"Custom topic (used only if none picked above)"), custom,
+      h("label",{},"Pillar for a custom topic"), pillar,
+      h("label",{},"Channels"), chRow,
+      h("label",{},"Publish at (optional, you can set it when approving)"),
+      h("div",{class:"row"}, when, h("button",{class:"btn",onclick:()=>when.value=inMinutes(10)},"in 10 minutes")),
+      h("div",{style:"margin-top:14px"}, go)),
+    out));
+},
+
+async review(v){
+  const rows = await api("/posts?status=failed,needs_attention,needs_reconnect,needs_approval");
+  const order = {needs_reconnect:0,needs_attention:1,failed:2,needs_approval:3};
+  rows.sort((a,b)=>order[a.status]-order[b.status] || (a.scheduled_at||"").localeCompare(b.scheduled_at||""));
+  if(!rows.length) return v.append(h("div",{class:"card"}, h("h2",{},"All clear"), h("div",{class:"muted"},"Nothing needs you right now.")));
+  v.append(h("div",{class:"muted",style:"margin-bottom:10px"}, rows.length+" waiting. Problems first, then drafts to approve."));
+  rows.forEach(p=>v.append(postCard(p,{onChange:()=>show()})));
+},
+
+async results(v){
+  const r = await api("/results?days=45");
+  const pub = r.rows.filter(x=>x.status==="published"), bad = r.rows.filter(x=>x.status!=="published");
+  v.append(h("div",{class:"row",style:"margin-bottom:14px"},
+    stat(pub.length,"published"), stat(bad.length,"need a look"), stat(r.rows.reduce((a,x)=>a+(x.clicks||0),0),"link clicks")));
+  const top = h("div",{class:"card",style:"margin-bottom:14px"}, h("h2",{},"What performed best"));
+  if(!r.top.length || !r.top[0].score) top.append(h("div",{class:"muted"},"No clicks or opens yet."));
+  else r.top.filter(x=>x.score).forEach(x=>top.append(h("div",{class:"row",style:"padding:4px 0;border-top:1px solid var(--line)"}, h("span",{class:"ch",style:"width:70px"},CH[x.channel]), h("a",{href:"#",onclick:e=>{e.preventDefault();openPost(x.id);}},x.topic||"(custom)"), h("span",{class:"muted",style:"margin-left:auto"}, x.clicks+" clicks"+(x.metrics.opened?" · "+x.metrics.opened+" opens":"")))));
+  v.append(top);
+  const pc = h("div",{class:"card",style:"margin-bottom:14px"}, h("h2",{},"By content pillar"), h("table",{}, h("tr",{},h("th",{},"Pillar"),h("th",{},"Posts"),h("th",{},"Clicks")),
+    Object.entries(r.by_pillar).map(([k,x])=>h("tr",{},h("td",{},k),h("td",{},x.posts),h("td",{},x.clicks)))));
+  v.append(pc);
+  const tbl = h("table",{}, h("tr",{},["When","Channel","Topic","Result","Clicks","Detail"].map(x=>h("th",{},x))),
+    r.rows.map(x=>h("tr",{}, h("td",{},fmt(x.published_at||x.scheduled_at)), h("td",{},CH[x.channel]), h("td",{},h("a",{href:"#",onclick:e=>{e.preventDefault();openPost(x.id);}},x.topic||"(custom)")), h("td",{},pill(x.status)), h("td",{},x.clicks??0),
+      h("td",{class:"muted"}, x.status==="published"?(x.url?h("a",{href:x.url,target:"_blank",rel:"noopener"},"view post"):""):x.last_error))));
+  v.append(h("div",{class:"card"}, h("h2",{},"Everything that went out (or tried to)"), tbl, h("div",{class:"muted",style:"margin-top:10px"}, r.note)));
+},
+
+async channels(v){
+  const ch = await api("/channels");
+  const params = new URLSearchParams(location.search);
+  if (params.get("connected")) { toast("LinkedIn connected. "+(params.get("released")||0)+" held posts released."); history.replaceState({},"","/"); }
+  const color = {connected:"var(--green)",needs_reconnect:"var(--red)",not_configured:"var(--gray)"};
+  for (const c of ch.filter(x=>x.channel!=="_subscribers")){
+    const card = h("div",{class:"card",style:"margin-bottom:12px"},
+      h("div",{class:"row"}, h("span",{class:"dot",style:"background:"+color[c.status]}), h("h2",{style:"margin:0"},CH[c.channel]), h("span",{class:"muted"},c.status.replace("_"," ")+(c.name?" · "+c.name:"")),
+        h("div",{style:"margin-left:auto;display:flex;gap:8px"},
+          c.channel==="linkedin"?h("button",{class:"btn primary",onclick:async()=>{try{const r=await api("/channels/linkedin/connect-url"); location.href=r.url;}catch(e){toast(e.message);}}}, c.status==="connected"?"Reconnect LinkedIn":"Connect LinkedIn"):null,
+          h("button",{class:"btn",onclick:async()=>{const r=await api("/channels/"+c.channel+"/check","POST"); toast(r.ok?"Connection OK ("+r.name+")"+(r.released_posts?" · "+r.released_posts+" held posts released":""):"Problem: "+r.error); show();}},"Check connection"))),
+      c.expires_in_days!=null?h("div",{class:"muted",style:"margin-top:6px"},"Login expires in "+c.expires_in_days+" days. LinkedIn logins last 60 days and need a one-click reconnect."):null,
+      c.last_error?h("div",{class:"errs"},c.last_error):null);
+    v.append(card);
+  }
+  const subs = ch.find(x=>x.channel==="_subscribers");
+  const em = h("input",{placeholder:"test@example.com"});
+  v.append(h("div",{class:"card"}, h("h2",{},"Newsletter list"), h("div",{class:"muted"}, subs.count+" active subscribers. Every email has a one-click unsubscribe."),
+    h("div",{class:"row",style:"margin-top:8px"}, em, h("button",{class:"btn",onclick:async()=>{ if(!em.value) return; const r=await api("/subscribers","POST",{email:em.value}); toast(r.added?"Added":"Already on the list"); show(); }},"Add"))));
+}
+};
+function stat(n,label){ return h("div",{class:"card",style:"min-width:150px"}, h("div",{style:"font-size:26px;font-weight:700"},n), h("div",{class:"muted"},label)); }
+setInterval(()=>{ document.getElementById("clock").textContent = new Date().toLocaleString([], {weekday:"short",hour:"2-digit",minute:"2-digit"}); },1000);
+setInterval(()=>{ if(!document.getElementById("modal").classList.contains("open") && document.activeElement.tagName!=="TEXTAREA" && document.activeElement.tagName!=="INPUT") refreshSummary().catch(()=>{}); }, 30000);
+show();
+</script>
+</body>
+</html>
